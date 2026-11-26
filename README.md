@@ -107,3 +107,7 @@ This theme includes code adapted from:
 ## Fonts
 
 Font files bundled with this theme are provided in the theme's `assets/fonts/` directory.
+
+## Using Gutenberg Blocks
+
+Filmmakers Theme is designed to use Gutenberg blocks. Gutenberg is the default block editor for WordPress, and the theme leverages it to provide a flexible and user-friendly editing experience. You can easily customize your portfolio and other pages using the block editor.
