@@ -1,0 +1,166 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "645px",
+      "wideSize": "1340px"
+    },
+    "color": {
+      "palette": [
+        {
+          "name": "Base",
+          "slug": "base",
+          "color": "#0f0e14"
+        },
+        {
+          "name": "Foreground",
+          "slug": "foreground",
+          "color": "#f4f1ea"
+        },
+        {
+          "name": "Muted Foreground",
+          "slug": "muted-foreground",
+          "color": "#817f85"
+        },
+        {
+          "name": "Label",
+          "slug": "label",
+          "color": "#817f85"
+        },
+        {
+          "name": "Primary",
+          "slug": "primary",
+          "color": "#c8a2e8"
+        }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "blockGap": true,
+      "margin": true,
+      "padding": true,
+      "spacingSizes": [
+        {
+          "name": "Tiny",
+          "size": "10px",
+          "slug": "20"
+        },
+        {
+          "name": "X-Small",
+          "size": "20px",
+          "slug": "30"
+        },
+        {
+          "name": "Small",
+          "size": "30px",
+          "slug": "40"
+        },
+        {
+          "name": "Regular",
+          "size": "clamp(30px, 5vw, 50px)",
+          "slug": "50"
+        },
+        {
+          "name": "Large",
+          "size": "clamp(30px, 7vw, 70px)",
+          "slug": "60"
+        },
+        {
+          "name": "X-Large",
+          "size": "clamp(50px, 7vw, 90px)",
+          "slug": "70"
+        },
+        {
+          "name": "XX-Large",
+          "size": "clamp(70px, 10vw, 140px)",
+          "slug": "80"
+        }
+      ],
+      "units": ["%", "px", "em", "rem", "vh", "vw"]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "IBM Plex Sans",
+          "slug": "ibm-plex-sans",
+          "fontFamily": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif"
+        },
+        {
+          "name": "Libre Baskerville",
+          "slug": "libre-baskerville",
+          "fontFamily": "\"Libre Baskerville\", ui-serif, Georgia, serif"
+        }
+      ]
+    },
+    "useRootPaddingAwareAlignments": true
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|base",
+      "text": "var:preset|color|foreground"
+    },
+    "spacing": {
+      "blockGap": "1.2rem",
+      "padding": {
+        "left": "var:preset|spacing|50",
+        "right": "var:preset|spacing|50"
+      }
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|ibm-plex-sans"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var:preset|color|muted-foreground"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|foreground"
+          },
+          "typography": {
+            "textDecoration": "underline"
+          }
+        }
+      },
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|libre-baskerville"
+        }
+      }
+    },
+    "blocks": {
+      "core/heading": {
+        "css": "&.label { font-family: var(--wp--preset--font-family--ibm-plex-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--label); }"
+      },
+      "core/paragraph": {
+        "css": "&.label { font-family: var(--wp--preset--font-family--ibm-plex-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp--preset--color--label); }"
+      },
+      "core/navigation": {
+        "spacing": {
+          "blockGap": "var:preset|spacing|30"
+        },
+        "elements": {
+          "link": {
+            "typography": {
+              "textDecoration": "none"
+            },
+            ":hover": {
+              "typography": {
+                "textDecoration": "underline"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "customTemplates": [
+    {
+      "name": "film-page",
+      "title": "Film Page",
+      "postTypes": ["page"]
+    }
+  ]
+}

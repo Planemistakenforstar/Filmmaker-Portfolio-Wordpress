@@ -1,0 +1,529 @@
+/*
+Theme Name: Filmmakers Theme
+Version: 2.0
+*/
+
+/*
+ * IMPORTANT: This file is only served on the frontend when `SCRIPT_DEBUG` is enabled;
+ * in most instances, the `style.min.css` file will be served. It is not recommended that you
+ * use the Theme File Editor to modify this stylesheet. Instead, add the necessary style
+ * overrides via "Additional CSS" in the Site Editor.
+ */
+
+/*
+ * Link styles
+ * https://github.com/WordPress/gutenberg/issues/42319
+ */
+
+/* filmmakers-portfolio-theme/style.css */
+
+/* Body / default → IBM Plex Sans */
+body {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: #0f0e14;
+}
+
+/* Display headings → Libre Baskerville */
+h1,
+h2,
+.font-display {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body:not(.film-template) a:not(#wpadminbar a),
+.film-template a:not(#wpadminbar a),
+.film-links a:not(#wpadminbar a) {
+  font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+  text-decoration-thickness: 1px;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em !important;
+  color: var(--wp--preset--color--muted-foreground) !important;
+  font-size: 0.75rem !important;
+}
+
+.film-index-template h1,
+.film-index-template .film-index-title,
+.film-index-template .film-index-title a {
+  font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+}
+
+.film-index-template .film-index-title a {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: 0 !important;
+  color: var(--wp--preset--color--foreground, #f4f1ea) !important;
+  text-decoration: none !important;
+}
+
+.film-index-template .film-index-title a em {
+  color: var(--wp--preset--color--primary, #b9a3d6) !important;
+}
+
+.film-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 1.5rem;
+}
+
+.film-index-grid__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.film-index-grid__image {
+  display: block;
+  overflow: hidden;
+  background-color: #1a1720;
+}
+
+.film-index-grid__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.film-index-grid__title {
+  font-family: var(--wp--preset--font-family--ibm-plex-sans, sans-serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .film-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .film-index-grid--grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.docs-entry-meta h3 a {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: 0 !important;
+  line-height: inherit !important;
+  color: var(--wp--preset--color--foreground, #f4f1ea) !important;
+  text-decoration: none !important;
+}
+
+.docs-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, calc(100% - 28rem));
+  align-items: end;
+  transition: grid-template-columns 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.docs-entry.has-details {
+  grid-template-columns:
+    minmax(0, calc(75% - 1.5rem))
+    minmax(0, calc(25% - 0.5rem));
+}
+
+.docs-entry.no-poster {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-poster-details,
+.docs-entry-meta {
+  min-width: 0;
+}
+
+.docs-entry-meta {
+  align-self: start;
+  padding-top: 0;
+}
+
+.docs-poster-details {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem);
+  align-items: start;
+  gap: 0;
+  min-width: 0;
+}
+
+.docs-entry.has-details .docs-poster-details {
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+}
+
+.docs-poster-details img {
+  display: block;
+  max-height: 27rem;
+  max-width: 18rem;
+  height: auto;
+  justify-self: center;
+}
+
+.docs-list--grid-2,
+.docs-list--grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 1.5rem;
+  border: 0;
+}
+
+.docs-list--grid-2 > li,
+.docs-list--grid-3 > li {
+  border: 0;
+  padding: 0;
+}
+
+.docs-list--grid-2 .docs-entry,
+.docs-list--grid-3 .docs-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.docs-list--grid-2 .docs-poster-details,
+.docs-list--grid-3 .docs-poster-details {
+  display: block;
+}
+
+.docs-list--grid-2 .docs-poster-details img,
+.docs-list--grid-3 .docs-poster-details img {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.docs-list--grid-2 .docs-entry-meta,
+.docs-list--grid-3 .docs-entry-meta {
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .docs-list--grid-2,
+  .docs-list--grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .docs-list--grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.docs-info-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 350ms ease,
+    opacity 250ms ease;
+}
+
+.docs-info-panel[hidden] {
+  display: none;
+}
+
+.docs-info-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.docs-info-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.writing-entry-summary {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 2rem;
+}
+
+.writing-entry-image {
+  min-width: 0;
+  grid-column: 1 / span 3;
+}
+
+.writing-entry-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.writing-entry-summary .writing-entry-details,
+.writing-entry .docs-info-content > .writing-entry-details {
+  min-width: 0;
+  grid-column: 4 / span 9;
+}
+
+.writing-entry .docs-info-content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-column: 1;
+}
+
+.writing-entry .docs-info-panel {
+  margin-top: 1.5rem;
+}
+
+.writing-content.prose {
+  max-width: 54rem;
+}
+
+.writing-content p {
+  margin: 0 0 1em;
+}
+
+.writing-content p:last-child {
+  margin-bottom: 0;
+}
+
+.about-template .about-copy.prose p {
+  margin: 0 0 1em;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-template .about-copy.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.about-template .about-copy figure.wp-block-image {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0;
+}
+
+.about-template .about-copy.prose > * {
+  grid-column: 1;
+}
+
+@media (min-width: 768px) {
+  .about-template .about-copy.prose {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .about-template .about-copy.prose > * {
+    grid-column: 2 / span 6;
+  }
+}
+
+.about-template .about-copy img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.docs-info-content .prose,
+.docs-info-content .prose p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .docs-entry,
+  .docs-entry.has-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    transition: none;
+  }
+
+  .docs-poster-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-entry.has-details .docs-poster-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-entry-meta {
+    padding-left: 2.5rem;
+    padding-right: 1.5rem;
+    padding-top: 1.5rem;
+  }
+
+  .writing-entry-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .writing-entry-image,
+  .writing-entry-summary .writing-entry-details,
+  .writing-entry .docs-info-content,
+  .writing-entry .docs-info-content > .writing-entry-details {
+    grid-column: 1;
+  }
+
+  .writing-entry-image {
+    max-width: 14rem;
+  }
+
+  .writing-entry .docs-info-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-entry,
+  .docs-info-panel {
+    transition: none;
+  }
+}
+
+.collaboration-template .collaboration-title {
+  font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+}
+
+.collaboration-template .collaboration-copy a {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: 0 !important;
+  color: var(--wp--preset--color--primary, #b9a3d6) !important;
+}
+
+/* Focus styles */
+:where(.wp-site-blocks *:focus) {
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+/* Increase the bottom margin on submenus, so that the outline is visible. */
+.wp-block-navigation
+  .wp-block-navigation-submenu
+  .wp-block-navigation-item:not(:last-child) {
+  margin-bottom: 3px;
+}
+
+/* Increase the outline offset on the parent menu items, so that the outline does not touch the text. */
+.wp-block-navigation
+  .wp-block-navigation-item
+  .wp-block-navigation-item__content {
+  outline-offset: 4px;
+}
+
+/* Remove outline offset from the submenus, otherwise the outline is visible outside the submenu container. */
+.wp-block-navigation
+  .wp-block-navigation-item
+  ul.wp-block-navigation__submenu-container
+  .wp-block-navigation-item__content {
+  outline-offset: 0;
+}
+
+/*
+ * Progressive enhancement to reduce widows and orphans
+ * https://github.com/WordPress/gutenberg/issues/55190
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+caption,
+figcaption,
+p {
+  text-wrap: pretty;
+}
+
+/*
+ * Change the position of the more block on the front, by making it a block level element.
+ * https://github.com/WordPress/gutenberg/issues/65934
+*/
+.more-link {
+  display: block;
+}
+
+/*
+ * Prevents unnecessary scrollbars while handling long lines of preformatted text.
+ * https://core.trac.wordpress.org/ticket/63875
+ */
+:where(pre) {
+  overflow-x: auto;
+}
+
+/* Menu links: consistent everywhere, override both the global a rule and .film-template a */
+.wp-block-navigation a,
+.wp-block-navigation .wp-block-navigation-item__content {
+  text-transform: uppercase !important;
+  letter-spacing: 0.22em !important;
+  font-size: 0.75rem !important;
+  font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+  font-weight: 400 !important;
+  color: var(--wp--preset--color--muted-foreground) !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+  background-color: var(--wp--preset--color--base, #0f0e14) !important;
+  color: var(--wp--preset--color--foreground, #f4f1ea);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open a,
+.wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation__responsive-container-close {
+  color: var(--wp--preset--color--foreground, #f4f1ea) !important;
+  font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation__container
+  > .wp-block-navigation-item:not(.has-child)
+  > .wp-block-navigation-item__content {
+  color: var(--wp--preset--color--muted-foreground, #817f85) !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation-submenu__toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  color: var(--wp--preset--color--foreground, #f4f1ea);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation__submenu-container {
+  display: none !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation-item.submenu-is-expanded
+  > .wp-block-navigation__submenu-container {
+  display: flex !important;
+  height: auto;
+  min-width: 200px;
+  opacity: 1;
+  overflow: visible;
+  padding-top: var(--wp--style--block-gap, 2em);
+  visibility: visible;
+  width: auto;
+}
+
+@media (min-width: 782px) {
+  .wp-block-navigation .wp-block-navigation__submenu-container {
+    background-color: var(--wp--preset--color--base, #0f0e14) !important;
+    border-color: var(--wp--preset--color--muted-foreground, #817f85);
+    color: var(--wp--preset--color--foreground, #f4f1ea);
+  }
+
+  .wp-block-navigation .wp-block-navigation__submenu-container a,
+  .wp-block-navigation
+    .wp-block-navigation__submenu-container
+    .wp-block-navigation-item__content {
+    color: var(--wp--preset--color--foreground, #f4f1ea) !important;
+    font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;
+  }
+}
+
+.film-template > .synopsis {
+  @apply font-display !important;
+}

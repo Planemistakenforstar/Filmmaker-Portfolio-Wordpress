@@ -1,0 +1,24 @@
+# Ignore the .vscode folder
+.vscode/
+
+# Ignore the .continue folder
+.continue/
+
+# Ignore node_modules folders
+node_modules/
+uploads/node_modules/
+
+# Ignore WordPress core files and directories
+wp-includes/
+wp-admin/
+wp-content/uploads/
+advanced-cache.php
+wp-config.php
+wp-config-sample.php
+cache/
+upgrade/
+backup-db/
+plugins/
+
+# Ignore AI1WM backups
+ai1wm-backups/

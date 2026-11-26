@@ -1,0 +1,19 @@
+=== Contributing to Filmmakers Portfolio ===
+
+= Minifying CSS =
+
+The theme includes `style.css` and a minified `style.min.css`. If you change `style.css`, regenerate the minified stylesheet with the npm build script. Use the Site Editor's Additional CSS for site-specific style overrides when appropriate.
+
+Installation instructions
+
+1. Using a command line interface, go to the `filmmakers-portfolio-theme` directory in `wp-content/themes`.
+
+2. Type `npm install` into the command line, and press the [return] key, to install all Node.js dependencies.
+
+3. The dependencies may take a few minutes to download but once it completes, you’re done.
+
+Usage instructions
+
+1. After changing `style.css`, run `npm run build` from the theme directory to regenerate `style.min.css`.
+
+2. To watch for stylesheet changes and regenerate `style.min.css` automatically, run `npm run watch` from the theme directory.
